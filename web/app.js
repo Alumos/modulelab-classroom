@@ -2,10 +2,10 @@
   'use strict';
 
   var root = document.getElementById('app');
-  var artURL = '/art.svg?v=8#';
+  var artURL = '/art.svg?v=9#';
   var stages = [
     ['探解无人机模块', 'drone'], ['探寻身边的模块', 'cooker'], ['探析模块化优势', 'drone'],
-    ['探索算法模块化', 'light'], ['探究模块组装过程', 'board'], ['智创无人机应用', 'retrofit-drone']
+    ['探索算法模块化', 'light'], ['探究模块组装过程', 'board'], ['探创无人机应用', 'retrofit-drone']
   ];
   var teacher = /^\/teacher\/?$/.test(location.pathname);
   var code = '';
@@ -845,7 +845,42 @@
     beam: '<path d="M0 325l100-43 74 26 69-31 81 22 106-26 210 48v49H0z" fill="#283e4b"/>' +
       '<path d="M181 370l113-80h51l128 80z" fill="#44545c"/><path d="m287 370 36-76m-91 76 80-77m108 77-80-77" stroke="#88938c" stroke-width="2" opacity=".52"/>' +
       '<g data-effect="lightcone"><path d="M306 220h26l112 125q-111 38-247 0z" fill="#ffdb7a" opacity=".25"/><path d="M312 222h14l74 116q-79 20-168 0z" fill="#ffedaa" opacity=".27"/>' +
-      '<ellipse cx="321" cy="342" rx="122" ry="20" fill="#ffdf85" opacity=".31"/><ellipse cx="321" cy="341" rx="79" ry="12" fill="#fff0b6" opacity=".47"/></g>'
+      '<ellipse cx="321" cy="342" rx="122" ry="20" fill="#ffdf85" opacity=".31"/><ellipse cx="321" cy="341" rx="79" ry="12" fill="#fff0b6" opacity=".47"/></g>',
+    lidar: hillside + '<path d="m320 214-230 121 288 16z" fill="#8df1d0" opacity=".13"/>' +
+      '<path d="M58 341l20-42 20 42zm40 5 24-52 24 52zm56-12 19-43 19 43zm61 13 26-55 24 55zm49-4 17-42 19 42z" fill="#45695e" stroke="#7cac8d" stroke-width="2"/>' +
+      '<path data-effect="survey-ray" stroke="#a6ffe1" stroke-width="2"/><rect x="405" y="220" width="197" height="126" rx="10" fill="#142d3b" stroke="#77b5b2" stroke-width="2"/>' +
+      '<g data-effect="survey-map" fill="none" stroke="#9bd9ad" stroke-width="2"><path d="M419 318q33-16 62-57t61 5 46 6m-169 61q56-14 71-43t57 3 41-8m-135 52q28-11 43-28t38 3 41-5m-139-47q29-35 59-28t48 19 42 0"/>' +
+      '<path d="M422 279h62m36 0h64m-86-19v35" stroke="#e0eaaa" stroke-dasharray="2 6"/></g>',
+    telephoto: '<path d="M0 305q157-44 293 17 147-80 347-17v65H0z" fill="#314f49"/>' +
+      '<path d="M410 345l-18-34m18 34 4-43M563 347l-4-39m4 39 21-34M618 348l-6-24m6 24 13-25" fill="none" stroke="#839b68" stroke-width="3" stroke-linecap="round"/>' +
+      '<g data-effect="deer" fill="#c6a275" stroke="#3b3c36" stroke-width="2" stroke-linejoin="round"><path d="M446 296q22-10 54 2l14-30 14-7 18 4-5 11-15 4-12 29-6 33h-8l3-28-20 7-13 21h-8l9-23-14 0-7 23h-8l4-26-9-8-11-4 5-7z"/>' +
+      '<path d="m519 267-8-16 13 8 9-15 2 17" fill="#d7b385"/><circle cx="534" cy="268" r="2.5" fill="#242c2f" stroke="none"/><path d="m456 302 32 3" stroke="#e1c49b" stroke-width="3"/></g>' +
+      '<path d="m362 214 61 47m-61-47 62 90" stroke="#99bfc7" stroke-dasharray="5 7" fill="none" opacity=".54"/>' +
+      '<path data-effect="camera-focus" d="M-51-24v-22h21m60 0h21v22m0 48v22H30m-60 0h-21V24" fill="none" stroke="#abf5cd" stroke-width="3"/>' +
+      '<rect data-effect="camera-flash" x="422" y="242" width="138" height="103" rx="8" fill="#e9ffe9" opacity="0"/>',
+    relay: hillside + '<path d="m165 343 134-93 140 93" fill="#465658" stroke="#677c79" stroke-width="2"/>' +
+      '<g fill="none" stroke="#c5d1c3" stroke-width="3"><path d="m98 345 13-66 13 66m-22-27h18m-20 12h22m398 15 13-66 13 66m-22-27h18m-20 12h22"/></g>' +
+      '<path d="M111 279Q190 210 315 213Q446 210 533 279" fill="none" stroke="#b5d1dc" stroke-width="2" opacity=".32"/>' +
+      '<path data-effect="relay-signal" d="M111 279Q190 210 315 213Q446 210 533 279" fill="none" stroke="#99ffcb" stroke-width="4" stroke-dasharray="12 22" stroke-linecap="round"/>' +
+      '<g data-effect="relay-ready" fill="#b9ffcd"><circle cx="111" cy="279" r="6"/><circle cx="533" cy="279" r="6"/>' +
+      '<path d="M555 264h5v8h-5zm8-7h5v15h-5zm8-9h5v24h-5z"/></g>',
+    sampler: '<path d="M0 282l90-21 132 35 105-8 135-32 178 38v76H0z" fill="#405b56"/>' +
+      '<path d="M0 325q170-37 329-16 146 16 311-18v79H0z" fill="#306178"/><path d="M27 337q92-10 161-6m30 22q64-8 152-6m53-18 112-9m14 28 71-5" fill="none" stroke="#9cc9c8" stroke-width="2" opacity=".55"/>' +
+      '<ellipse data-effect="sample-ripple" cx="320" cy="319" rx="35" ry="8" fill="none" stroke="#c4f8ea" stroke-width="2"/>' +
+      '<path data-effect="sample-cable" stroke="#dbebe8" stroke-width="2"/>' +
+      '<g data-effect="sample-bottle"><path d="M-11-6h22v5l6 6v21l-5 5h-24l-5-5V5l6-6z" fill="#d0ece5" fill-opacity=".25" stroke="#c3e2dc" stroke-width="2"/>' +
+      '<path data-effect="sample-water" d="M-14 14q7-3 14 0t14 0v11l-4 3h-20l-4-3z" fill="#77cee8"/><path d="M-11-9h22v8h-22z" fill="#e5ae68" stroke="#5f5050" stroke-width="2"/>' +
+      '<path d="M4 8h6m-6 5h6m-6 5h6" stroke="#e9f9f3" stroke-width="1.5"/></g>',
+    seeder: '<path d="M0 311l123-31 96 17 102-20 125 18 122-21 72 21v75H0z" fill="#52634a"/>' +
+      '<path d="M0 326q168-25 320-20 156-11 320 4v60H0z" fill="#725941"/>' +
+      '<path d="m29 367 159-53m-46 56 90-56m3 56 42-58m48 58-1-59m79 59-36-60m130 60-67-60m189 60-139-60" stroke="#a8875f" stroke-width="5" opacity=".74"/>' +
+      '<g data-effect="seeds" fill="#ffe19e" stroke="#4a412e" stroke-width="1.3">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function () { return '<ellipse rx="4.5" ry="2.8"/>'; }).join('') + '</g>',
+    'air-sensor': '<path d="M0 332h40v-43h41v30h27v-61h41v78h31v-45h37v78H0zm422 37v-46h34v-42h47v38h23v-72h51v69h26v-25h37v78z" fill="#354e60"/>' +
+      '<path d="M121 273h17m-17 13h17m-17 13h17m-17 13h17m399-51h26m-26 15h26m-26 15h26m-26 15h26m-98-11h25" stroke="#9ab3b6" stroke-width="3" opacity=".66"/>' +
+      '<g data-effect="air-stream" fill="none" stroke="#b7dfdb" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10"><path d="M608 191q-137-16-242 20"/><path d="M616 222q-139 14-250-10"/></g>' +
+      '<rect x="65" y="223" width="173" height="106" rx="9" fill="#162e3f" stroke="#799fac" stroke-width="2"/>' +
+      '<path d="M82 245v65h140m-140-22h140m-140-21h140" fill="none" stroke="#537686" stroke-width="1.4"/>' +
+      '<path data-effect="air-chart" fill="none" stroke="#a9edbc" stroke-width="3" stroke-linejoin="round"/><circle data-effect="air-dot" r="4" fill="#ddffd8"/>'
   };
 
   function retrofitFixture(art, x, y, width, height) {
@@ -972,6 +1007,49 @@
         write('scan', 'opacity', pulse);
       } else if (kit === 'beam') {
         write('lightcone', 'opacity', interval(progress, .14, .5) * (.86 + .14 * pulse));
+      } else if (kit === 'lidar') {
+        write('survey-ray', 'd', 'M320 214L' + (90 + 288 * progress) + ' ' + (335 + 16 * progress));
+        write('survey-ray', 'opacity', .18 + .73 * pulse);
+        write('survey-map', 'opacity', .14 + .86 * interval(progress, .08, .94));
+      } else if (kit === 'telephoto') {
+        var focus = interval(progress, .08, .65);
+        move('deer', gentle ? 0 : 7 * pulse, 0);
+        write('camera-focus', 'transform', 'translate(491 293) scale(' + (1.32 - .32 * focus) + ')');
+        write('camera-focus', 'opacity', .34 + .66 * focus);
+        write('camera-flash', 'opacity', gentle ? 0 : .34 * Math.max(0, 1 - Math.abs(progress - .76) / .08));
+      } else if (kit === 'relay') {
+        write('relay-signal', 'stroke-dashoffset', -progress * 168);
+        write('relay-signal', 'opacity', .48 + .48 * pulse);
+        write('relay-ready', 'opacity', .15 + .85 * interval(progress, .52, .95));
+      } else if (kit === 'sampler') {
+        var below = interval(progress, .05, .48) - interval(progress, .59, .96);
+        var bottleY = 240 + 73 * below;
+        write('sample-cable', 'd', 'M320 219V' + (bottleY - 8));
+        move('sample-bottle', 320, bottleY);
+        write('sample-water', 'opacity', interval(progress, .42, .62));
+        write('sample-ripple', 'opacity', .12 + .68 * below * below);
+        write('sample-ripple', 'rx', 19 + 26 * interval(progress, .34, .72));
+      } else if (kit === 'seeder') {
+        Array.prototype.forEach.call(nodes.seeds.children, function (seed, index) {
+          var launch = .06 + index * .035;
+          var fall = interval(progress, launch, launch + .54);
+          var spread = index - 4;
+          var x = 320 + spread * (9 + 24 * fall);
+          var y = 225 + (115 - (index % 3) * 9) * fall * fall;
+          seed.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + (spread * 15 + fall * 180) + ')');
+          seed.setAttribute('opacity', interval(progress, launch, launch + .07));
+        });
+      } else if (kit === 'air-sensor') {
+        var readings = [294, 277, 285, 259, 270, 253];
+        var read = interval(progress, .15, .95) * (readings.length - 1);
+        var last = Math.floor(read);
+        var x = 83 + 27 * read;
+        var y = readings[last] + (readings[Math.min(last + 1, readings.length - 1)] - readings[last]) * (read - last);
+        var path = readings.slice(0, last + 1).map(function (height, index) { return (index === 0 ? 'M' : 'L') + (83 + index * 27) + ' ' + height; }).join('');
+        write('air-stream', 'stroke-dashoffset', -progress * 96);
+        write('air-stream', 'opacity', .34 + .53 * pulse);
+        write('air-chart', 'd', path + 'L' + x + ' ' + y);
+        move('air-dot', x, y);
       }
       if (playing && progress < 1) nextFrame(draw);
       else if (finished) finished();

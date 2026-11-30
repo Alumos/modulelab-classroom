@@ -132,7 +132,7 @@ func TestClassroomJourney(t *testing.T) {
 		t.Fatalf("incorrect totals: %s", dashboard.Body.String())
 	}
 	export := exercise(t, app, "GET", teacherRoom+"/export", nil, teacher, 200)
-	if !strings.Contains(export.Body.String(), "智创无人机应用") || !strings.Contains(export.Body.String(), "运输挂钩 · 运送茶叶") || !strings.Contains(export.Body.String(), "'=换上") {
+	if !strings.Contains(export.Body.String(), "探创无人机应用") || !strings.Contains(export.Body.String(), "运输挂钩 · 运送茶叶") || !strings.Contains(export.Body.String(), "'=换上") {
 		t.Fatal("CSV missing activity or escaped cell")
 	}
 	exercise(t, app, "POST", teacherRoom+"/activity/6", map[string]bool{"open": false}, teacher, 200)
@@ -435,14 +435,26 @@ func TestRetrofitWorkspace(t *testing.T) {
 		exercise(t, app, "POST", studentPath+"/activity/6", testAnswer(invalid, ""), student, 400)
 	}
 	exercise(t, app, "POST", studentPath+"/live", liveFrame{Stage: 6, Draft: liveDraft{Values: []string{"drive"}}}, student, 400)
-	frame := liveFrame{Stage: 6, Draft: liveDraft{Values: []string{"wash", "drop"}, Playing: true, Step: 3}}
+	var values []string
+	for _, module := range retrofitModules {
+		values = append(values, module.ID)
+	}
+	if len(values) <= 12 {
+		t.Fatal("test must cover selecting more than the old 12-value limit")
+	}
+	encodedValues, err := json.Marshal(values)
+	if err != nil {
+		t.Fatal(err)
+	}
+	selection := `"values":` + string(encodedValues)
+	frame := liveFrame{Stage: 6, Draft: liveDraft{Values: values, Playing: true, Step: len(values)}}
 	exercise(t, app, "POST", studentPath+"/live", frame, student, 204)
 	view := exercise(t, app, "GET", teacherPath+"/live?seat=1", nil, teacher, 200).Body.String()
-	if !strings.Contains(view, `"done":false`) || !strings.Contains(view, `"values":["wash","drop"]`) || !strings.Contains(view, `"step":3`) {
+	if !strings.Contains(view, `"done":false`) || !strings.Contains(view, selection) || !strings.Contains(view, fmt.Sprintf(`"step":%d`, len(values))) {
 		t.Fatal("projection must show the new selection without counting the legacy answer")
 	}
 	seats := exercise(t, app, "GET", teacherPath+"/live-seats", nil, teacher, 200).Body.String()
-	if !strings.Contains(seats, `{"seat":1,"stage":6,"count":2}`) || strings.Contains(seats, "drop") {
+	if !strings.Contains(seats, fmt.Sprintf(`{"seat":1,"stage":6,"count":%d}`, len(values))) || strings.Contains(seats, "drop") {
 		t.Fatal("seat cards should only receive the module count")
 	}
 	saved := exercise(t, app, "POST", studentPath+"/activity/6", testAnswer(frame.Draft.Values, ""), student, 200).Body.String()
@@ -450,8 +462,12 @@ func TestRetrofitWorkspace(t *testing.T) {
 		t.Fatal("submitting a new activity must mark it complete")
 	}
 	activity = exercise(t, app, "GET", studentPath+"/activity/6", nil, student, 200).Body.String()
-	if !strings.Contains(activity, `"values":["wash","drop"]`) {
+	if !strings.Contains(activity, selection) {
 		t.Fatal("saved module order must restore the most recent attachment")
+	}
+	export := exercise(t, app, "GET", teacherPath+"/export", nil, teacher, 200).Body.String()
+	if !strings.Contains(export, "空气监测仪 · 城市空气监测") {
+		t.Fatal("CSV must include newly added module names and tasks")
 	}
 }
 

@@ -729,5 +729,63 @@
     <path d="M129 129q25-19 48-11m-38 18q17-10 31-9" fill="none" stroke="#fff3cb" stroke-width="4" stroke-linecap="round"/>
   </symbol>
 
+  <symbol id="kit-lidar" viewBox="0 0 320 200">
+    <use xlink:href="#kit-rail"/>
+    <path d="M125 40h70l20 25v38H105V65z" fill="url(#graphite)" stroke="#1a2a36" stroke-width="4"/>
+    <path d="M95 73h131v50c0 18-31 33-66 33s-65-15-65-33z" fill="url(#brushed)" stroke="#2d4356" stroke-width="4"/>
+    <path d="M95 86q65 31 131 0v31q-66 35-131 0z" fill="url(#glass)" stroke="#284358" stroke-width="3"/>
+    <ellipse cx="160" cy="75" rx="65" ry="23" fill="url(#brushed)" stroke="#344b5c" stroke-width="4"/>
+    <path d="M111 73q42-23 87-9m-74 42q33 12 68 2" fill="none" stroke="#e0faff" stroke-width="3"/>
+    <circle cx="160" cy="112" r="5" fill="#b3ffe2"/>
+  </symbol>
+  <symbol id="kit-telephoto" viewBox="0 0 320 200">
+    <use xlink:href="#kit-rail"/>
+    <path d="M106 49h104v50l-21 26h-62l-21-26z" fill="url(#brushed)" stroke="#293d51" stroke-width="4"/>
+    <path d="M96 76l20-12h62l24 20v54l-25 16h-58l-23-16z" fill="url(#graphite)" stroke="#1a2a39" stroke-width="4"/>
+    <path d="M162 92l53-13 29 18v49l-78-2z" fill="url(#brushed)" stroke="#263746" stroke-width="4"/>
+    <path d="M191 87l6 58m6-61 6 62m6-63 6 63" stroke="#344450" stroke-width="3"/>
+    <ellipse cx="241" cy="122" rx="24" ry="29" fill="url(#graphite)" stroke="#152734" stroke-width="4"/>
+    <ellipse cx="243" cy="122" rx="16" ry="21" fill="url(#glass)" stroke="#8ea3bb" stroke-width="2"/>
+    <ellipse cx="246" cy="122" rx="7" ry="11" fill="#132740"/><path d="M232 115q4-11 12-10" fill="none" stroke="#baffed" stroke-width="2"/>
+  </symbol>
+  <symbol id="kit-relay" viewBox="0 0 320 200">
+    <use xlink:href="#kit-rail"/>
+    <path d="m105 104-32 48m142-48 32 48" stroke="#203443" stroke-width="13" stroke-linecap="round"/>
+    <path d="m73 152-11 18m185-18 11 18" stroke="#afc7cf" stroke-width="5" stroke-linecap="round"/>
+    <path d="m93 71 25-21h88l23 18v46l-21 18h-89l-26-20z" fill="url(#graphite)" stroke="#213345" stroke-width="4"/>
+    <path d="m96 70 22-20h90l19 16-27 18h-82z" fill="url(#brushed)" stroke="#516779" stroke-width="2"/>
+    <rect x="112" y="91" width="93" height="29" rx="4" fill="url(#vents)"/>
+    <path d="M122 104h21m-21 7h32" stroke="#839ba9" stroke-width="2"/>
+    <circle cx="191" cy="105" r="4" fill="#ffda8e"/><circle cx="204" cy="105" r="4" fill="#8df3d0"/>
+  </symbol>
+  <symbol id="kit-sampler" viewBox="0 0 320 200">
+    <use xlink:href="#kit-rail"/>
+    <path d="m102 67 32-23h64l26 23v46l-27 20h-68l-27-19z" fill="url(#graphite)" stroke="#223849" stroke-width="4"/>
+    <path d="m102 67 32-23h63l25 21-28 14h-64z" fill="url(#brushed)"/>
+    <circle cx="158" cy="96" r="29" fill="#1a2a37" stroke="#698798" stroke-width="4"/>
+    <circle cx="158" cy="96" r="21" fill="url(#brushed)" stroke="#273c4b" stroke-width="3"/>
+    <circle cx="158" cy="96" r="12" fill="#3d586d" stroke="#c1ced8" stroke-width="3"/>
+    <path d="M155 118h12v16h-12z" fill="url(#warm)" stroke="#57452f" stroke-width="3"/>
+  </symbol>
+  <symbol id="kit-seeder" viewBox="0 0 320 200">
+    <use xlink:href="#kit-rail"/>
+    <path d="M98 72q0-24 28-25h66q25 0 30 22l-12 47-28 25h-44l-29-25z" fill="url(#teal)" stroke="#15394a" stroke-width="4"/>
+    <ellipse cx="160" cy="64" rx="58" ry="18" fill="url(#brushed)" stroke="#315161" stroke-width="4"/>
+    <path d="M112 76q47 20 96 0l-10 32q-38 14-76 0z" fill="#caa66a" stroke="#284653" stroke-width="3"/>
+    <path d="m129 84 4 6m13-4 1 7m12-4 3 5m12-6 3 6m13-9 1 5m-51 7 3 5m12-5 3 5m12-5-1 5m13-7 2 5" stroke="#795b3f" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="160" cy="141" rx="66" ry="14" fill="url(#brushed)" stroke="#263e4c" stroke-width="4"/>
+    <path d="m112 142 26-6m-5 10 27-9m17 6 28-5" stroke="#586a77" stroke-width="3"/>
+  </symbol>
+  <symbol id="kit-air-sensor" viewBox="0 0 320 200">
+    <use xlink:href="#kit-rail"/>
+    <path d="m97 63 23-18h67l28 19v63l-22 24h-72l-24-21z" fill="url(#graphite)" stroke="#234053" stroke-width="4"/>
+    <path d="m97 64 23-19h67l26 18-31 18h-61z" fill="url(#brushed)"/>
+    <path d="M120 94h59m-59 9h59m-59 9h59m-59 9h59" stroke="#778f9e" stroke-width="3"/>
+    <path d="M195 94h39v41h-39z" fill="url(#brushed)" stroke="#496778" stroke-width="4"/>
+    <ellipse cx="235" cy="114" rx="15" ry="21" fill="#263c49" stroke="#a3bbc7" stroke-width="4"/>
+    <ellipse cx="236" cy="114" rx="8" ry="13" fill="url(#vents)"/>
+    <circle cx="132" cy="136" r="3.5" fill="#9bffdc"/><circle cx="144" cy="136" r="3.5" fill="#ffd892"/>
+  </symbol>
+
   <use xlink:href="#brand" width="320" height="200"/>
 </svg>

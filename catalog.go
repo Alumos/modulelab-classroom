@@ -19,7 +19,7 @@ type project struct {
 	Modules []item `json:"modules"`
 }
 
-var stageNames = [stageCount]string{"探解无人机模块", "探寻身边的模块", "探析模块化优势", "探索算法模块化", "探究模块组装过程", "智创无人机应用"}
+var stageNames = [stageCount]string{"探解无人机模块", "探寻身边的模块", "探析模块化优势", "探索算法模块化", "探究模块组装过程", "探创无人机应用"}
 
 var drone = []item{
 	{"power", "动力模块", "电机带动螺旋桨，产生升力，也能改变飞行方向。", "propeller"},
@@ -182,6 +182,12 @@ var retrofitModules = []retrofitModule{
 	{item{"drop", "物资投放舱", "舱门打开，食物包落到指定的接收区。", "kit-drop"}, "投放食物"},
 	{item{"thermal", "热成像相机", "相机把温度差变成颜色，帮助找出夜间需要救援的人。", "kit-thermal"}, "夜间搜救"},
 	{item{"beam", "探照灯", "探照灯把光集中到地面，让昏暗的道路清楚起来。", "kit-beam"}, "夜间照明"},
+	{item{"lidar", "激光测绘仪", "测量激光往返的时间，把地面的高低起伏绘成地图。", "kit-lidar"}, "林地地形测绘"},
+	{item{"telephoto", "长焦相机", "拉近远处的画面，不必飞到动物身边也能拍清楚。", "kit-telephoto"}, "野生动物观察"},
+	{item{"relay", "通信中继器", "山挡住地面信号时，无人机在空中接收并转发消息。", "kit-relay"}, "山区应急通信"},
+	{item{"sampler", "水质取样器", "卷轮放下采样瓶，装好水样再收回，带回去检测。", "kit-sampler"}, "河湖水质采样"},
+	{item{"seeder", "种子播撒器", "转盘把种子分散撒下，让一片地里的种子落得更均匀。", "kit-seeder"}, "空中播种"},
+	{item{"air-sensor", "空气监测仪", "空气经过进气口，传感器记录飘在空气里的细小颗粒。", "kit-air-sensor"}, "城市空气监测"},
 }
 
 func isRetrofit(id string) bool {
@@ -295,7 +301,7 @@ func validChoiceAnswer(slots []string, count int, options []item) bool {
 }
 
 func validate(idx int, values []string, text string) string {
-	if len(values) > 12 || (text != "" && !validText(text, 300, true)) {
+	if len(values) > activityValueLimit(idx) || (text != "" && !validText(text, 300, true)) {
 		return "请检查选择，记录最多 300 字。"
 	}
 	if idx != 3 && idx != 5 && text != "" {
@@ -344,6 +350,13 @@ func validate(idx int, values []string, text string) string {
 		}
 	}
 	return ""
+}
+
+func activityValueLimit(idx int) int {
+	if idx == 5 {
+		return len(retrofitModules)
+	}
+	return 12
 }
 
 func displayValues(idx int, values []string) []string {

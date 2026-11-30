@@ -129,7 +129,7 @@ func itemIDs(items []item) []string {
 }
 
 func validLive(stage int, draft liveDraft) bool {
-	if len(draft.Values) > 12 || !unique(draft.Values) || (draft.Text != "" && !validText(draft.Text, 300, true)) ||
+	if len(draft.Values) > activityValueLimit(stage-1) || !unique(draft.Values) || (draft.Text != "" && !validText(draft.Text, 300, true)) ||
 		(draft.Notice != "" && !validText(draft.Notice, 140, false)) {
 		return false
 	}
