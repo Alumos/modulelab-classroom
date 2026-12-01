@@ -521,9 +521,10 @@
       (info ? '<p>' + esc(info) + '</p>' : '') + '</div></div>' + (controls ? '<div class="inline-actions bench-actions">' + controls + '</div>' : '');
   }
 
-  function choiceSlots(items, heading) {
+  function choiceSlots(items, heading, showCount) {
     var saved = draft();
-    return '<section class="choice-board"><div class="choice-head"><h2>' + esc(heading) + '</h2><b>' + saved.slots.filter(Boolean).length + ' / ' + saved.slots.length + '</b></div>' +
+    return '<section class="choice-board"><div class="choice-head"><h2>' + esc(heading) + '</h2>' +
+      (showCount ? '<b>' + saved.slots.filter(Boolean).length + ' / ' + saved.slots.length + '</b>' : '') + '</div>' +
       '<div class="choice-slots">' + saved.slots.map(function (value, index) {
         var item = find(items, value);
         return btn(item ? esc(item.name) : '<span aria-hidden="true">+</span>', 'drop', 'choice-slot' + (item ? ' filled' : ''),
@@ -555,7 +556,7 @@
     return '<ol class="advantage-questions" aria-label="想一想">' + content.questions.map(function (question, index) {
       return '<li><span aria-hidden="true">' + pad(index + 1) + '</span><p>' + esc(question) + '</p></li>';
     }).join('') + '</ol><p class="instruction">从下方拖入你认同的选项，也可以点选。</p>' +
-      choiceSlots(content.options, '模块化有哪些优点？') + choiceTray(content.options, '备选答案');
+      choiceSlots(content.options, '模块化有哪些优点？', true) + choiceTray(content.options, '备选答案');
   }
 
   var lightTimes = [500, 1000, 1500, 2000];
