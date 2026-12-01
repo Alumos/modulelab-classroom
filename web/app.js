@@ -13,7 +13,6 @@
   var state = null;
   var preview = null;
   var titleTaps = [];
-  var previewPending = false;
   var rooms = [];
   var stage = -1;
   var content = null;
@@ -105,10 +104,12 @@
   function feedback() { return '<p id="message" class="note" role="status" aria-live="polite"></p>'; }
 
   function header(label, action) {
-    var classroomLabel = !teacher && state && !preview ? btn(esc(label), 'preview', 'top-label preview-trigger') : '<span class="top-label">' + esc(label) + '</span>';
+    var canPreview = !teacher && state && !preview;
+    var classroomLabel = canPreview ? btn(esc(label), 'preview', 'top-label preview-trigger') : '<span class="top-label">' + esc(label) + '</span>';
     return '<header class="top' + (!teacher && state ? ' student-top' : '') + '"><div class="top-inner"><a class="brand" href="' + (teacher ? '/teacher' : '/') + '">' + svg('brand') +
       '<span>模块化的应用</span></a><div class="top-right">' + (label ? classroomLabel : '') + (action || '') + '</div>' +
-      (reducedMotion && (reducedMotion.matches || fullMotion) ? btn(fullMotion ? '跟随系统' : '播放完整动画', 'motion', 'button motion-button', 'id="motion"') : '') + '</div></header>';
+      (reducedMotion && (reducedMotion.matches || fullMotion) ? btn(fullMotion ? '跟随系统' : '播放完整动画', 'motion', 'button motion-button', 'id="motion"') : '') + '</div>' +
+      (canPreview ? '<p id="preview-status" class="note preview-status" role="status" aria-live="polite"></p>' : '') + '</header>';
   }
 
   function field(label, name, value, opts) {
@@ -235,18 +236,31 @@
     schedule();
   }
 
-  function openPreview() {
-    if (previewPending || !state || submitting) return;
-    var now = Date.now();
-    titleTaps = titleTaps.filter(function (tap) { return now - tap <= 1500; });
+  function openPreview(button) {
+    if (!state || button.getAttribute('aria-busy') === 'true') return;
+    var now = flightNow();
+    titleTaps = titleTaps.filter(function (tap) { return now - tap <= 2200; });
     titleTaps.push(now);
     if (titleTaps.length < 3) return;
     titleTaps = [];
-    var currentCode = code;
-    previewPending = true;
-    api('GET', '/api/teacher/rooms/' + currentCode + '/preview', null, function (status, activities) {
-      previewPending = false;
-      if (status !== 200 || !state || code !== currentCode || submitting) return;
+    var notice = id('preview-status');
+    var saving = '正在保存记录，请稍后再连点三次。';
+    notice.classList.remove('error');
+    if (submitting) { notice.textContent = saving; return; }
+    notice.textContent = '正在打开演示…';
+    button.setAttribute('aria-busy', 'true');
+    api('GET', roomURL() + '/preview', null, function (status, activities) {
+      if (!state || !document.documentElement.contains(button)) return;
+      button.removeAttribute('aria-busy');
+      if (status !== 200 || !Array.isArray(activities) || activities.length !== stages.length) {
+        notice.classList.add('error');
+        if (status === 401) notice.textContent = '请用同一浏览器、同一域名重新登录教师端，再连点三次。';
+        else if (status === 403) notice.textContent = '教师接口访问被拒绝，请检查反代或 CDN 的访问限制。';
+        else if (status === 410) notice.textContent = '这堂课已结束，请刷新后再试。';
+        else notice.textContent = '暂时无法打开演示，请稍后再连点三次。';
+        return;
+      }
+      if (submitting) { notice.textContent = saving; return; }
       var preferred = stage;
       preview = activities;
       clearTimeout(liveTimer);

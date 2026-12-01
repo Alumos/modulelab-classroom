@@ -142,6 +142,7 @@ func TestClassroomJourney(t *testing.T) {
 		t.Fatal(err)
 	}
 	status := exercise(t, reopened, "GET", studentRoom+"/status", nil, student, 200)
+	exercise(t, reopened, "GET", previewPath, nil, teacher, 401)
 	if !strings.Contains(status.Body.String(), `"done":[true,true,true,true,true,true]`) {
 		t.Fatal("student and submissions must survive restart")
 	}
